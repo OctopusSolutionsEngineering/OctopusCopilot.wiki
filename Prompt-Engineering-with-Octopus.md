@@ -63,7 +63,7 @@ Making small changes to your query can have a big impact on the answer. For exam
 Find any URLs contained in the deployment logs for the "Octopus Copilot Function" project in the "Production" environment.
 ```
 
-The following query changes `find` with `extract`, and generates the desired answer:
+The following query replaces the word `find` with `extract`, and generates the desired answer:
 
 ```
 Extract any URLs contained in the deployment logs for the "Octopus Copilot Function" project in the "Production" environment.
