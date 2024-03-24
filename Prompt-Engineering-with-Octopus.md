@@ -30,7 +30,7 @@ The table below lists the keywords recognized by Octopus AI, the resources the k
 
 LLMs are non-deterministic. This means that you will often get a different result when asking the same question multiple times. More importantly, it also means LLMs do not always provide the correct answer, even when asked the same question that was previously answered correctly.
 
-The currently available LLMs are also often unable to answer questions that require processing complex relationships. The following question will often confuse today's LLMs:
+The currently available LLMs are also often unable to answer questions that require processing complex relationships. For example, the following question will often confuse today's LLMs:
 
 ```
 Bob is in the living room.
