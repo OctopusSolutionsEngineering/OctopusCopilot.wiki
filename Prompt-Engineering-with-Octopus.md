@@ -55,6 +55,24 @@ This means you must always confirm the answers provided by Octopus AI before mak
 
 In practice, this means Octopus AI can be useful for indicating the presence of something, such as an error in a deployment log, that can then be independently verified. Octopus AI is less useful for indicating the absence of something, such as a report of a dependency vulnerability, as verifying the absence would require inspecting all the relevant data manually, negating the point of using Octopus AI in the first place.
 
+## Small changes can have a big impact
+
+Making small changes to your query can have a big impact on the answer. For example, this query has failed in the past to find the list of URLs in a deployment log:
+
+```
+Find any URLs contained in the deployment logs for the "Octopus Copilot Function" project in the "Production" environment.
+```
+
+The following query changes `find` with `extract`, and generates the desired answer:
+
+```
+Extract any URLs contained in the deployment logs for the "Octopus Copilot Function" project in the "Production" environment.
+```
+
+It is not obvious why such a small change can be the difference between getting the answer you need or not. The opaque nature of LLMs is a well known challenge.
+
+So if you do not get the results you expect, try altering your query slightly to see if that affects the results.
+
 ## Responses that mention HCL or Terraform
 
 The context passed to the LLM is a Terraform representation of the resources in a space. HCL is the language used to define Terraform resources. This is why the LLM may reference Terraform or HCL in the answer even though the question did not mention them, because it was passed your original question and a large blob of HCL defining the state of the space as the context from which to answer the question.
