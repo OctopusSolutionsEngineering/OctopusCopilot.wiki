@@ -25,3 +25,24 @@ The table below lists the keywords recognized by Octopus AI, the resources the k
 | Deployment Process or Runbook steps | `step` | What does the "Deploy to Azure" step in the "Web App" project do? | What does "Deploy to Azure" do? | |
 | Variables | `variable` | Which steps in the "Web App" project is the "DatabasePassord" variable used in?| Where is "DatabasePassord" used? | |
 | Releases | `release`| What is the latest release for the "Web App" project? | What is the latest version of the "Web App" project? | | 
+
+## Verifying the answers
+
+LLMs are non-deterministic. This means that you will often get a different result when asking the same question multiple times. More importantly, it also means LLMs do not always provide the correct answer, even when asked the same question that was previously answered correctly.
+
+The currently available LLMs are also often unable to answer questions that require processing complex relationships. The following question will often confuse today's LLMs:
+
+```
+Bob is in the living room.
+He walks to the kitchen, carrying a cup.
+He puts a ball in the cup and carries the cup to the bedroom.
+He turns the cup upside down, then walks to the garden.
+He puts the cup down in the garden, then walks to the garage.
+Where is the ball?
+```
+
+In addition, the limited context that can be passed to an LLM means that it may not have all the information required to answer the question correctly.
+
+This means you must always confirm the answers provided by Octopus AI before making any decisions.
+
+In practice, this means Octopus AI can be useful for indicating the presence of something, such as an error in a deployment log, that can then be independently verified. Octopus AI is less useful for indicating the absence of something, such as a report of a dependency vulnerability, as verifying the absence would require inspecting all the relevant data manually, negating the point of using Octopus AI in the first place.
