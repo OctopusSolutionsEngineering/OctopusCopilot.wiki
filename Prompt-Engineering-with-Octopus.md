@@ -52,3 +52,7 @@ In addition, the limited context that can be passed to an LLM means that it may 
 This means you must always confirm the answers provided by Octopus AI before making any decisions.
 
 In practice, this means Octopus AI can be useful for indicating the presence of something, such as an error in a deployment log, that can then be independently verified. Octopus AI is less useful for indicating the absence of something, such as a report of a dependency vulnerability, as verifying the absence would require inspecting all the relevant data manually, negating the point of using Octopus AI in the first place.
+
+## Responses that mention HCL or Terraform
+
+The context that is passed to the LLM is a Terraform representation of the resources in a space. HCL is the language used to define Terraform resources. This is why the LLM may reference Terraform or HCL in the answer even though the question did not mention them, because it was passed your original question and a large blob of HCL defining the state of the space as the context from which to answer the question.
