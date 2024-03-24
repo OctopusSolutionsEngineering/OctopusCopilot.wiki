@@ -5,7 +5,7 @@ The most important factor when querying Octopus AI is to include the correct key
 The table below lists the keywords recognized by Octopus AI, the resources the keywords relate to, and an example query demonstrating how the keyword is used.
 
 | Resource  | Keyword  | Good Example  | Bad Example | Notes|
-|---|---|---|
+|---|---|---|---|---|
 | Deployment Projects  | `project`  | What does the "Deploy Web App" project do?  | What does "Deploy Web App" do? | |
 | Deployment targets or agents  | `target`, `machine`, or `agent`  | What URL is the "K8s" machine configured with?  | What URL does "K8s" have? | Prefer to use the word `machine` over `target` as `target` can sometimes trigger the LLM content filters. |
 | Runbooks  | `runbook`  | Does the runbook "restart web server" in the project "web app" include a bash script?  | Does "restart web server" include a bash script? | Include the project that the runbook belongs to. |
