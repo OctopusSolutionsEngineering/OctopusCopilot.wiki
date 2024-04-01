@@ -73,6 +73,27 @@ It is not obvious why such a small change can be the difference between getting 
 
 So if you do not get the results you expect, try altering your query slightly to see if that affects the results.
 
+## Ask "what" the answer is
+
+Prefer asking questions like:
+
+```
+What is the latest deployment of the project "Project Name" in the "Production" environment?
+```
+
+Asking what the answer is will more likely get the actual result.
+
+Avoid statements like these:
+
+```
+Find the latest deployment of the project "Project Name" in the "Production" environment.
+List the latest deployment of the project "Project Name" in the "Production" environment.
+Display the latest deployment of the project "Project Name" in the "Production" environment.
+Print the latest deployment of the project "Project Name" in the "Production" environment.
+```
+
+They often result in the LLM providing instructions on how to find the information rather than providing the answer.
+
 ## Responses that mention HCL or Terraform
 
 The context passed to the LLM is a Terraform representation of the resources in a space. HCL is the language used to define Terraform resources. This is why the LLM may reference Terraform or HCL in the answer even though the question did not mention them, because it was passed your original question and a large blob of HCL defining the state of the space as the context from which to answer the question.
