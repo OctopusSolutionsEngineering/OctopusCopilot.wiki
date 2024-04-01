@@ -94,6 +94,49 @@ Print the latest deployment of the project "Project Name" in the "Production" en
 
 They often result in the LLM providing instructions on how to find the information rather than providing the answer.
 
+## Give the LLM permission to not provide an answer
+
+LLMs really want to give you an answer, even if the correct answer is that there is no answer or there are no matches to your question.
+
+For example, this question attempts to find any manual intervention steps in a project that does not have any:
+
+```
+What are the steps in the "EKS Octopub Audits" project with a step type of "Octopus.Manual"? Show the step name and type in a markdown table.
+```
+
+The LLM with helpfully report that every step is of type `Octopus.Manual` and then clearly list that every step with the step type that does is not of type `Octopus.Manual`:
+
+```
+Here is the list of steps in the "EKS Octopub Audits" project with a step type of "Octopus.Manual":
+
+Step Name	        Step Type
+Generate Variables	Octopus.Script
+Smoke Test	        Octopus.KubernetesRunScript
+Security Scan	        Octopus.Script
+Feedback	        Octopus.Script
+
+```
+
+By giving the LLM permission to report if there are no matching steps, we get a more accurate answer:
+
+```
+What are the steps in the "EKS Octopub Audits" project with a step type of "Octopus.Manual"? If you can not find any matching steps, say so in the answer. Show the step name and type in a markdown table.
+```
+
+This is the result:
+
+```
+The project "EKS Octopub Audits" has the following steps with a step type of "Octopus.Manual":
+
+Step Name	        Step Type
+Generate Variables	Octopus.Script
+Smoke Test	        Octopus.KubernetesRunScript
+Security Scan	        Octopus.Script
+Feedback	        Octopus.Script
+
+Note: There are no steps with a step type of "Octopus.Manual" in the "EKS Octopub Audits" project.
+```
+
 ## Responses that mention HCL or Terraform
 
 The context passed to the LLM is a Terraform representation of the resources in a space. HCL is the language used to define Terraform resources. This is why the LLM may reference Terraform or HCL in the answer even though the question did not mention them, because it was passed your original question and a large blob of HCL defining the state of the space as the context from which to answer the question.
