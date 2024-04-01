@@ -104,7 +104,7 @@ For example, this question attempts to find any manual intervention steps in a p
 What are the steps in the "EKS Octopub Audits" project with a step type of "Octopus.Manual"? Show the step name and type in a markdown table.
 ```
 
-The LLM with helpfully report that every step is of type `Octopus.Manual` and then clearly list that every step with the step type that does is not of type `Octopus.Manual`:
+The LLM with helpfully (and incorrectly) report that every step is of type `Octopus.Manual` and then clearly list every step with a step type that is not of type `Octopus.Manual`:
 
 ```
 Here is the list of steps in the "EKS Octopub Audits" project with a step type of "Octopus.Manual":
