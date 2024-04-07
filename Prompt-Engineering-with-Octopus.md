@@ -143,6 +143,8 @@ The LLM doesn't know what your local timezone is, so when entering dates, use a 
 
 The LLM does not know to convert times into a local timezone, so you can ask for and output values to be converted for you.
 
+This is an example query that supplies timezone aware dates and asks for the output to include times formatted for a specific timezone:
+
 ```
 Your answer will be displayed as a markdown table. 
 The status "success" is represented with the 🟢 character. 
