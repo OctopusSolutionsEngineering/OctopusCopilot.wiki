@@ -137,6 +137,21 @@ Feedback	        Octopus.Script
 Note: There are no steps with a step type of "Octopus.Manual" in the "EKS Octopub Audits" project.
 ```
 
+## Use timezone aware date formats
+
+The LLM doesn't know what your local timezone is, so when entering dates, use a timezone aware format like ISO 8601.
+
+The LLM does not know to convert times into a local timezone, so you can ask for and output values to be converted for you.
+
+```
+Your answer will be displayed as a markdown table. 
+The status "success" is represented with the 🟢 character. 
+The status "In Progress" is represented by the 🔵 character.
+Other statuses are represented with the 🔴 character. 
+Find the deployments created after 2024-04-07T00:00:00+10:00 and before 2024-04-08T00:00:00+10:00.
+List the release version, created time (in the Brisbane timezone), release notes, deployer, and status.
+```
+
 ## Responses that mention HCL or Terraform
 
 The context passed to the LLM is a Terraform representation of the resources in a space. HCL is the language used to define Terraform resources. This is why the LLM may reference Terraform or HCL in the answer even though the question did not mention them, because it was passed your original question and a large blob of HCL defining the state of the space as the context from which to answer the question.
