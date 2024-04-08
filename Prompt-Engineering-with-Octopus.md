@@ -154,6 +154,10 @@ Find the deployments created after 2024-04-07T00:00:00+10:00 and before 2024-04-
 List the release version, created time (in the Brisbane timezone), release notes, deployer, and status.
 ```
 
+## Avoid HTML in context
+
+Avoid placing HTML, or anything that looks like HTML, into the query. Typically you should just not use the greater than (`>`) or less than (`<`) symbols in a question.
+
 ## Responses that mention HCL or Terraform
 
 The context passed to the LLM is a Terraform representation of the resources in a space. HCL is the language used to define Terraform resources. This is why the LLM may reference Terraform or HCL in the answer even though the question did not mention them, because it was passed your original question and a large blob of HCL defining the state of the space as the context from which to answer the question.
