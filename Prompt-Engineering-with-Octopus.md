@@ -8,6 +8,31 @@ Octopus AI is a read only query interface. You can not initiate deployments, del
 
 It is most useful for understanding the state of your space with plain English queries that would otherwise require a complex script to query the Octopus API. However, you must verify the answers provided by Octopus AI - see the section "Verifying the answers" for more details.
 
+## Asking specific questions
+
+LLMs have a context window that holds the relevant information from an Octopus space, including details about resources like projects, accounts, feeds, variables, targets, deployments etc.
+
+The context window is too small to include all the information about an Octopus space, so only a subset of resources are placed into the context to allow the LLM to answer a question.
+
+Naming specific resources allows the AI agent to narrowly select resources to be placed in the context. For example, the following query names a specific project, meaning only that project is placed in the context:
+
+```
+What is the description of the project "Deploy Web App"?
+```
+
+Broad questions that do not name a specific resource mean that the AI agent will place all resources of that type (up to a predefined limit) in the context. For example, this question relates to every project:
+
+```
+How many projects are there in this space?
+```
+
+Broad questions are very likely to produce inaccurate answers because:
+
+* The LLM context is not large enough to hold every resource in a large space, and so only a subset of resources (around 20, although that number may vary) will be placed into the context. This means some resources are ignored.
+* The answers provided by LLMs degrades if they have to answer questions about large data sets.
+
+While the AI agent will attempt to accommodate broad questions, it is always better to limit questions to specific named resources.
+
 ## Including resources in the context
 
 The most important factor when querying Octopus AI is to include the correct keywords to identify the kinds of resources the question relates to. LLMs have a context limit, which means they can only be supplied a small subset of the configuration that makes up an Octopus space. The subset of resources included in the context is defined by a number of keywords you must include in a query.
