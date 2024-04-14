@@ -98,7 +98,7 @@ It is not obvious why such a small change can be the difference between getting 
 
 So if you do not get the results you expect, try altering your query slightly to see if that affects the results.
 
-## Ask "what" the answer is
+## Ask "what" questions to query the state of your Octopus instance
 
 Prefer asking questions like:
 
@@ -118,6 +118,23 @@ Print the latest deployment of the project "Project Name" in the "Production" en
 ```
 
 They often result in the LLM providing instructions on how to find the information rather than providing the answer.
+
+## Ask "how" questions to learn how to do something
+
+Prefer questions that ask "how" to do something when seeking instructions on the general use of Octopus, for example:
+
+```
+How do I view the deployment frequency?
+How do I create an Azure target?
+How do I configure a project with config-as-code?
+```
+
+Avoid statements like these:
+
+```
+Where do I view the deployment frequency?
+Where do I configure config-as-code?
+```
 
 ## Give the LLM permission to not provide an answer
 
