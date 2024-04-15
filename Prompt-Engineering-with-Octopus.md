@@ -8,6 +8,15 @@ Octopus AI is a read only query interface. You can not initiate deployments, del
 
 It is most useful for understanding the state of your space with plain English queries that would otherwise require a complex script to query the Octopus API. However, you must verify the answers provided by Octopus AI - see the section "Verifying the answers" for more details.
 
+The query interface does not currently know about things like:
+
+* Licenses
+* Instance configuration
+* Users and teams
+* Logins
+* Audits
+* Database configuration
+
 ## Asking specific questions
 
 LLMs have a context window that holds the relevant information from an Octopus space, including details about resources like projects, accounts, feeds, variables, targets, deployments etc.
