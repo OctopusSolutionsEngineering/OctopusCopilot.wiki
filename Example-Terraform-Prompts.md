@@ -9,7 +9,7 @@ Include a lifecycle with only the "Production" environment as an optional deploy
 Include the provider configuration. 
 Include a project group called "Acme". 
 Add a project called "Acme web app". '
-Add a channel called mainline that uses the "Application" lifecycle. 
+Add a channel called "MainLine" that uses the "Application" lifecycle. 
 Add a channel called "HotFix" that uses the "HotFix" lifecycle.
 ```
 
