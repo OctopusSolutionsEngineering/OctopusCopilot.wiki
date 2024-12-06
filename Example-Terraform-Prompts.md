@@ -1,5 +1,16 @@
 These are example prompts used to generate Terraform modules.
 
+### Create environments, lifecycle, project group, project, runbook
+
+```
+Create a terraform module with 3 environments called "Development", "Test", and "Production". 
+Include a lifecycle with the 3 environments as optional deployment targets called "Application". 
+Include a project group called "Acme". 
+Add a project called "Acme web app".
+Add a runbook called "Restart web app" to the project.
+Include the provider configuration.
+```
+
 ### Create environments, lifecycles, project group, project, channels
 
 ```
