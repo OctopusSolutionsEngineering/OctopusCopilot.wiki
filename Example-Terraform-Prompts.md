@@ -1,5 +1,11 @@
 These are example prompts used to generate Terraform modules.
 
+### Create environments, lifecycles, project group, project, channels
+
+```
+Create a terraform module with 3 environments called "Development", "Test", and "Production". Include a lifecycle with the 3 environments as optional deployment targets called "Application". Include a lifecycle with only the "Production" environment as an optional deployment target called "HotFix". Include the provider configuration. Include a project group called "Acme". Add a project called "Acme web app". Add a channel called mainline that uses the "Application" lifecycle. Add a channel called "HotFix" that uses the "HotFix" lifecycle.
+```
+
 ### Create environments, lifecycle, project group, projects, tenants, and tenant tags
 
 ```
