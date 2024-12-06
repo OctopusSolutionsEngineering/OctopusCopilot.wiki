@@ -8,7 +8,7 @@ Include a lifecycle with the 3 environments as optional deployment targets calle
 Include a lifecycle with only the "Production" environment as an optional deployment target called "HotFix". 
 Include the provider configuration. 
 Include a project group called "Acme". 
-Add a project called "Acme web app". '
+Add a project called "Acme web app".
 Add a channel called "MainLine" that uses the "Application" lifecycle. 
 Add a channel called "HotFix" that uses the "HotFix" lifecycle.
 ```
