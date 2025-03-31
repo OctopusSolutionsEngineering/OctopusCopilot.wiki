@@ -93,3 +93,9 @@ The CLI interface is for local testing. We don't distribute the CLI for any prod
 python3 main.py --query "Show the projects from the Default space"
 ```
 
+## IDE Config
+
+Enable the Black tool in Pycharm and configure it to run on save and reformat:
+
+![image](https://github.com/user-attachments/assets/48e14084-6a2d-4756-aeb2-875692d9f860)
+
