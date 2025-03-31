@@ -35,7 +35,7 @@ source .venv/bin/activate
 ### Windows
 
 ```
-.venv/bin/Activate.ps1
+.venv/Scripts/Activate.ps1
 ```
 
 ## Install the dependencies
