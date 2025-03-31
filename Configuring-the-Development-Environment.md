@@ -32,7 +32,7 @@ python3 -m venv .venv
 
 ## Enter the virtual environment
 
-### Linux and macos
+### Linux and macOS
 ```
 source .venv/bin/activate
 ```
@@ -60,7 +60,7 @@ Octoterra is a service used to convert Octopus resources to HCL. The HCL is then
 
 Octoterra must be run listening on port 8081. The port is determined by the environment variable `FUNCTIONS_CUSTOMHANDLER_PORT`.
 
-### Linux and macos
+### Linux and macOS
 ```
 FUNCTIONS_CUSTOMHANDLER_PORT=8081 ./octoterra_linux_amd64_azure
 ```
@@ -80,9 +80,9 @@ Octonaughts can pin @matthew.casperson in #project-github-copilot to access the 
 
 The shared password is called `Octopus Copilot OpenAI`.
 
-### Linux and macos
+### Linux and macOS
 
-Linux users can place the following code snippet into `/etc/environment` or `~/.profile`. MacOs users can place the code in `~/. zshenv'`:
+Linux users can place the following code snippet into `/etc/environment` or `~/.profile`. macOS users can place the code in `~/. zshenv'`:
 
 ```
 export OCTOPUS_CLI_API_KEY=API-xxxx
