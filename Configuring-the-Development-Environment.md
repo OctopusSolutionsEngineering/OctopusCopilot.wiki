@@ -10,7 +10,7 @@ Windows users need to enable some optional settings:
 
 ![image](https://github.com/user-attachments/assets/ba017fb9-f865-45ef-84b0-0305e5c33313)
 
-You need to untick `App Installer` from App execution aliases:
+You need to turn off `App Installer` from App execution aliases:
 
 ![image](https://github.com/user-attachments/assets/81d76e11-acfb-4cc6-9368-61c770f3eb3d)
 
