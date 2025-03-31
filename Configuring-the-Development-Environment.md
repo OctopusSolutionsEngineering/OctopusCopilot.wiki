@@ -4,6 +4,13 @@ Install Python3 from the [Python downloads page](https://www.python.org/download
 
 Linux users should install Python using their distribution's package manager.
 
+Windows users need to enable some optional settings:
+
+![image](https://github.com/user-attachments/assets/f91d5e81-f052-49d4-ab8d-eb0fcb8feac5)
+
+![image](https://github.com/user-attachments/assets/ba017fb9-f865-45ef-84b0-0305e5c33313)
+
+
 ## Clone the repo
 ```
 git clone https://github.com/OctopusSolutionsEngineering/OctopusCopilot.git
