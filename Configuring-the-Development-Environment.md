@@ -68,6 +68,10 @@ Octonaughts can pin @matthew.casperson in #project-github-copilot to access the 
 
 The shared password is called `Octopus Copilot OpenAI`.
 
+### Linux and macos
+
+Linux users can place the following code snippet into `/etc/environment` or `~/.profile`. MacOs users can place the code in `~/. zshenv'`:
+
 ```
 export OCTOPUS_CLI_API_KEY=API-xxxx
 export OCTOPUS_CLI_SERVER=https://yourinstance.octopus.app
@@ -76,6 +80,10 @@ export OPENAI_API_KEY=xxx
 export OPENAI_API_DEPLOYMENT=gpt4o
 export APPLICATION_OCTOTERRA_URL=http://localhost:8081
 ```
+
+### Windows
+
+Windows users should define the environment variables in System Properties.
 
 ## Do a query
 
