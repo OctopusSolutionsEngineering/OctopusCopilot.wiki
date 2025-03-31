@@ -60,11 +60,13 @@ $env:FUNCTIONS_CUSTOMHANDLER_PORT=8081
 ./octoterra_windows_amd64_azure.exe
 ```
 
-## Configure environment variables from "Octopus Copilot OpenAI" in OnePassword
+## Configure environment variables
 
 There are a number of environment variables capturing secrets required to run the Copilot backend.
 
 Octonaughts can pin @matthew.casperson in #project-github-copilot to access the shared password containing the values for these variables.
+
+The shared password is called `Octopus Copilot OpenAI`.
 
 ```
 export OCTOPUS_CLI_API_KEY=API-xxxx
