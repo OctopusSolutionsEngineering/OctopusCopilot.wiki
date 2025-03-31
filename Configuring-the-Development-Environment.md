@@ -1,3 +1,9 @@
+## Install Python3
+
+Install Python3 from the [Python downloads page](https://www.python.org/downloads/).
+
+Linux users should install Python using their distribution's package manager.
+
 ## Clone the repo
 ```
 git clone https://github.com/OctopusSolutionsEngineering/OctopusCopilot.git
