@@ -41,7 +41,7 @@ pip3 install -r requirements.txt
 
 Octoterra is a service used to convert Octopus resources to HCL. The HCL is then passed to an LLM as context to describe the configuration of the Octopus instance.
 
-* Download the latest release from [GitHub](https://github.com/OctopusSolutionsEngineering/OctopusTerraformExport/releases)
+* Download the latest release from [GitHub](https://github.com/OctopusSolutionsEngineering/OctopusTerraformExport/releases) for your operating system.
 * Extract the zip file
 
 ## Run Octoterra
