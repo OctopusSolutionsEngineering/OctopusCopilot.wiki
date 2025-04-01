@@ -1,6 +1,9 @@
 ## Install Python3
 
-Install Python3 from the [Python downloads page](https://www.python.org/downloads/).
+Install Python3 3.12 from the [Python downloads page](https://www.python.org/downloads/).
+
+> [!IMPORTANT]  
+> Python 3.13 has an issue with some of the dependencies (see [here](https://github.com/explosion/spaCy/issues/13658)). You must use Python 3.12.
 
 Linux users should install Python using their distribution's package manager.
 
