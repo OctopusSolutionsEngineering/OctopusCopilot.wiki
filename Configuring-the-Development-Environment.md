@@ -17,7 +17,10 @@ You need to turn off `App Installer` from App execution aliases:
 
 ![image](https://github.com/user-attachments/assets/81d76e11-acfb-4cc6-9368-61c770f3eb3d)
 
-Windows users will also need to install the Visual Studio build tools from [here](https://visualstudio.microsoft.com/downloads/?q=build+tools).
+Windows users will also need to install the Visual Studio build tools from [here](https://visualstudio.microsoft.com/downloads/?q=build+tools), selecting `Desktop development with C++`:
+
+![image](https://github.com/user-attachments/assets/16dd1385-96e7-4265-8f18-1e38604bdf1e)
+
 
 ## Clone the repo
 ```
