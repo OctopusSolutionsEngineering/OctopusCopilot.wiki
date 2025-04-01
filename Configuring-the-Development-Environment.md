@@ -107,8 +107,16 @@ Windows users should define the environment variables in System Properties.
 
 The CLI interface is for local testing. We don't distribute the CLI for any production usage.
 
+### Linux and macOS
+
 ```
 python3 main.py --query "Show the projects from the Default space"
+```
+
+### Windows
+
+```
+python main.py --query "Show the projects from the Default space"
 ```
 
 ## IDE Config
