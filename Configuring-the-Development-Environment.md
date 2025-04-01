@@ -17,7 +17,7 @@ You need to turn off `App Installer` from App execution aliases:
 
 ![image](https://github.com/user-attachments/assets/81d76e11-acfb-4cc6-9368-61c770f3eb3d)
 
-
+Windows users will also need to install the Visual Studio build tools from [here](https://visualstudio.microsoft.com/downloads/?q=build+tools).
 
 ## Clone the repo
 ```
