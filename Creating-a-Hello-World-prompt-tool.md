@@ -223,11 +223,14 @@ You should also be able to see your tests passing 🎉
 
 ### Adding end-to-end tests
 
-Testing functions in isolation is good, but exercising the function to ensure the LLM (OpenAI) actually chooses the tool you have created is probably the most important test you should write. We add tests in the `tests/application` folder to do this.
+Testing functions in isolation is good, but exercising the function to ensure the LLM (OpenAI) actually chooses the tool you have created is probably the most important test you should write. To do this, we add tests in the `tests/application` folder.
 
 Tests are run in parallel to optimize efficiency as part of the automated build. You could add a test to an existing test file or create a new one, which is what we'll do for this tool.
 
-In the `tests/application` folder add a file called `test_copilot_hello_world.py` and add the following code:
+> [!TIP] 
+> Before running/debugging any end-to-end tests, ensure you are running [[octoterra|Configuring-the-Development-Environment#run-octoterra]] and the [[azure-storage azurite|Configuring-the-Development-Environment#run-azure-storage-azurite-for-tests]] container.  
+
+In the `tests/application` folder, add a file called `test_copilot_hello_world.py` and add the following code:
 
 ```python
 import unittest
