@@ -1,5 +1,5 @@
 ## Introduction
-Creating a new "tool" in Octopus Copilot simply means you want to include additional functionality to handle another prompt case. 
+Creating a new "tool" in Octopus Copilot simply means you want to include additional functionality to handle another prompt case. These tools are used by the [OpenAI function (or tool) calling feature](https://platform.openai.com/docs/guides/function-calling).
 
 In this exercise, we'll create a tool that responds to prompts like:
 
