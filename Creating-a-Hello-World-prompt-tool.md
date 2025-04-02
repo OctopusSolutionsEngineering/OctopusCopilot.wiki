@@ -1,5 +1,14 @@
 ## Introduction
-Creating a new "tool" in Octopus Copilot simply means you want to include additional functionality to handle another prompt case. These tools are used by the [OpenAI function (or tool) calling feature](https://platform.openai.com/docs/guides/function-calling).
+Creating a new "tool" in Octopus Copilot means you want to include additional functionality to handle another prompt case. These tools are used by the [OpenAI function (or tool) calling feature](https://platform.openai.com/docs/guides/function-calling).
+
+At a high level, the workflow to execute prompts is:
+1. Functions are exposed as tools by the LLM middleware layer
+1. The prompt and the function definitions are passed to the LLM
+1. The LLM selects the function to be called and extracts the function parameters
+1. The function is called with the parameters
+1. The context required to answer the prompt is built
+1. The prompt is passed back to the LLM a second time, along with the additional context
+1. The LLM response is passed to the caller
 
 In this exercise, we'll create a tool that responds to prompts like:
 
