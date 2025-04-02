@@ -138,6 +138,9 @@ Tests are located under the `tests` folder in the project. There are several typ
 * **Experiments** tests: These don't run as part of the main build and are used to experiment with the LLM (OpenAI).
 * **Infrastructure** tests: These are end-to-end / integration tests that test things like interactions with the Octopus API or OpenAI.
 
+> [!TIP]
+> The backend is structured around the high-level pattern described in [Design a DDD-oriented microservice](https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/ddd-oriented-microservice) which defines what logic the Application, Domain, and Infrastructure layers should contain.
+
 ### Adding domain tests
 
 For our `hello world` tool, we could add a domain test to determine whether some domain logic was working correctly. For example, if we decided to create a new domain function to return a response based on whether a person's name was present in the prompt, we could test that with different inputs.
