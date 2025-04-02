@@ -57,6 +57,8 @@ def hello_world_wrapper(query, callback, logging):
     return hello_world
 ```
 
+Wrapper functions provide a clean separation between "environment" configuration (e.g., environment variables, user details, logging callback functions, etc.) and prompt arguments (the values extracted from the prompt). The wrapper function takes environment configuration as arguments. It then returns a function that takes prompt arguments. The nested function captures the environment configuration and has direct access to the prompt arguments, giving it all the information it needs. However, the nested function,  which is presented to the LLM tool calling middleware, only exposes arguments expected to be populated from a prompt. This removes any ambiguity around what arguments the LLM is expected to extract from a prompt and pass to the function.
+
 The code provides a comment at the top, and a single parameter called `persons_name`. The comment provides help to the LLM (OpenAI) by giving examples of the type of prompt that could be suitable for this function. There is no consistently reliable way to build these examples in the comments, it's mostly trial and error and executing tests to ensure the right function is selected at runtime by the LLM (OpenAI).
 
 You can add multiple parameters as necessary. Just ensure you pass them through in the callback at the end.
