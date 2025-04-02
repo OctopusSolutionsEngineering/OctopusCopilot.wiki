@@ -6,9 +6,13 @@ At a high level, the workflow to execute prompts is:
 1. The prompt and the tool definitions are passed to the LLM
 1. The LLM selects the tool to be called and extracts the function parameters
 1. The tool is called with the parameters
-1. The context required to answer the prompt is built
-1. The prompt is passed back to the LLM a second time, along with the additional context
-1. The LLM response is passed to the caller
+  * If the tool requires the LLM to answer the prompt:
+    1. The context required to answer the prompt is built
+    1. The prompt is passed back to the LLM a second time, along with the additional context
+    1. The LLM response is passed to the caller
+  * If the tool can answer the prompt directly:
+    1. The tool response is returned to the caller
+
 
 In this exercise, we'll create a tool that responds to prompts like:
 
