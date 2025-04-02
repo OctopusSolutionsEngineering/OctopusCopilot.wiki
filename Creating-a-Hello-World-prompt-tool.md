@@ -1,11 +1,11 @@
-## Intro
+## Introduction
 Creating a new "tool" in Octopus Copilot simply means you want to include additional functionality to handle another prompt case. 
 
 In this exercise, we'll create a tool that responds to prompts like:
 
 > Hello world, from Andrew
 
-## Building the tool
+## Creating a new tool
 
 ### Tool location
 
@@ -32,13 +32,13 @@ def hello_world_wrapper(query, callback, logging):
         persons_name,
         **kwargs,
     ):
-        """Answers a prompt like "Hello World!". Use this function when the query is not a question but someone
+        """Answers a prompt like "Hello World!". Use this function when the query is not a question, but someone
             saying Hello World to you, optionally including their own name. Queries can look like those in the following list:
         * Hello World!
         * Hello World, from Mary!
 
             Args:
-            persons_name: The person's name
+            persons_name: The (optional) persons name
         """
 
         if logging:
@@ -60,13 +60,69 @@ You can add multiple parameters as necessary. Just ensure you pass them through 
 
 The function also adds basic logging to show the call is being executed and logs any unexpected arguments passed to it. This can be beneficial for debugging since AI has been known to [hallucinate](https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)).
 
-### The tool implementation
+### Tool for the web interface
 
-Next, we'll create the tool implementation. Open the `tools/githubactions` folder and create a file called `hello_world_implementation.py`.
+To add the tool to the web interface (the Chrome extension) and the GitHub Copilot extension, we must create the tool implementation in the `tools/githubactions` folder.
+
+Open the `tools/githubactions` folder and create a file called `hello_world_implementation.py`.
 
 Add the following code:
 
 ```python
+from domain.response.copilot_response import CopilotResponse
+from domain.tools.debug import get_params_message
 
+
+def hello_world(github_user, logging):
+    def hello_world_implementation(persons_name):
+        """Returns a response to a hello world request."""
+
+        debug_text = get_params_message(
+            github_user, True, hello_world.__name__, persons_name=persons_name
+        )
+
+        # Do any additional prompt processing here. For example, calling out to Octopus, or other APIs
+        # If you need to add a callback for post-confirmation processing, you can also save any arguments needed.
+
+        logging(
+            "hello_world",
+            f"""
+            Persons Name: {persons_name}""",
+        )
+        response = ["Hello world back to you."]
+
+        if persons_name:
+            response.extend(f"Nice to meet you, {persons_name}!")
+
+        response.extend(debug_text)
+
+        return CopilotResponse("\n\n".join(response))
+
+    return hello_world_implementation
 ```
 
+> [!NOTE]  
+> The tool implementation can also include **confirmation prompt handlers** where necessary. Looking at other examples such as `cancel_task.py`, you will see a `cancel_task_confirm_callback_wrapper` function at the top of the file. This is because best practice recommends that any mutating actions performed by the Copilot extension (originally via the Copilot chat window in VS Code etc) should first prompt the user on the action that's about to take place, and then once they confirm, then the action is performed.
+
+### Adding to available tools
+
+Once you have your tool, we next need to add it to the available tools list and wire any callbacks. For the web interface (the Chrome extension) and the GitHub Copilot extension, this needs to be done in the [copilot_request_context.py](https://github.com/OctopusSolutionsEngineering/OctopusCopilot/blob/main/domain/requests/github/copilot_request_context.py) file.
+
+Navigate to the `build_form_tools` function, where the collection of available tools is configured.
+
+Add the following code to the function at the end of all the other functions, after the last `FunctionDefinition`:
+
+```python
+FunctionDefinition(
+    hello_world_wrapper(
+        query,
+        callback=hello_world(get_github_user_from_form(req), log_query),
+        logging=log_query,
+    )
+),
+```
+> [!IMPORTANT] 
+>
+> Ensure the `fallback` and `invalid` parameters are **after** your inserted function.
+
+![image](https://github.com/user-attachments/assets/374dbbef-da5e-4359-8586-216de617ced8)
