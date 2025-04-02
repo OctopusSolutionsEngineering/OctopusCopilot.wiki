@@ -66,9 +66,13 @@ Octoterra is a service used to convert Octopus resources to HCL. The HCL is then
 
 Octoterra must be run listening on port 8081. The port is determined by the environment variable `FUNCTIONS_CUSTOMHANDLER_PORT`.
 
-### Linux and macOS
+### Linux
 ```
 FUNCTIONS_CUSTOMHANDLER_PORT=8081 ./octoterra_linux_amd64_azure
+```
+### macOS
+```
+FUNCTIONS_CUSTOMHANDLER_PORT=8081 ./octoterra_macos_arm64_azure
 ```
 
 ### Windows
@@ -82,13 +86,13 @@ $env:FUNCTIONS_CUSTOMHANDLER_PORT=8081
 
 There are a number of environment variables capturing secrets required to run the Copilot backend.
 
-Octonaughts can pin @matthew.casperson in #project-github-copilot to access the shared password containing the values for these variables.
+Octonaughts can ping @matthew.casperson in #project-github-copilot to access the shared password containing the values for these variables.
 
 The shared password is called `Octopus Copilot OpenAI`.
 
 ### Linux and macOS
 
-Linux users can place the following code snippet into `/etc/environment` or `~/.profile`. macOS users can place the code in `~/. zshenv'`:
+Linux users can place the following code snippet into `/etc/environment` or `~/.profile`. macOS users can place the code in `~/.zshenv'`:
 
 ```
 export OCTOPUS_CLI_API_KEY=API-xxxx
