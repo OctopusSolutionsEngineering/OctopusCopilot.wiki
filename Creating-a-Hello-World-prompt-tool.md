@@ -74,7 +74,7 @@ from domain.tools.debug import get_params_message
 
 
 def hello_world(github_user, logging):
-    def hello_world_implementation(persons_name):
+    def hello_world_implementation(query, persons_name):
         """Returns a response to a hello world request."""
 
         debug_text = get_params_message(
@@ -157,7 +157,7 @@ def build_hello_world_response(persons_name):
 
 
 def hello_world(github_user, logging):
-    def hello_world_implementation(persons_name):
+    def hello_world_implementation(query, persons_name):
         """Returns a response to a hello world request."""
 
         debug_text = get_params_message(
@@ -218,3 +218,63 @@ You can run the tests by clicking on the top-green play button:
 ![image](https://github.com/user-attachments/assets/b8baab07-cb1d-4318-ade8-bd0472df4abf)
 
 You should also be able to see your tests passing 🎉 
+
+### Adding end-to-end tests
+
+Testing functions in isolation is good, but exercising the function to ensure the LLM (OpenAI) actually chooses the tool you have created is probably the most important test you should write. We add tests in the `tests/application` folder to do this.
+
+Tests are run in parallel to optimize efficiency as part of the automated build. You could add a test to an existing test file or create a new one, which is what we'll do for this tool.
+
+In the `tests/application` folder add a file called `test_copilot_hello_world.py` and add the following code:
+
+```python
+import unittest
+
+from openai import RateLimitError
+from retry import retry
+
+from domain.transformers.sse_transformers import convert_from_sse_response
+from function_app import copilot_handler_internal
+from tests.application.test_copilot_chat import (
+    build_no_octopus_request,
+)
+
+
+class CopilotHelloWorldChatTest(unittest.TestCase):
+    """
+    Tests that do not rely on an Octopus instance.
+    """
+
+    @retry((AssertionError, RateLimitError), tries=3, delay=2)
+    def test_hello_world_no_person(self):
+        prompt = "Hello world!"
+        response = copilot_handler_internal(build_no_octopus_request(prompt))
+        response_text = convert_from_sse_response(response.get_body().decode("utf8"))
+
+        self.assertIn(
+            "hello world back to you",
+            response_text.casefold(),
+            "Response was " + response_text,
+        )
+        self.assertNotIn(
+            "nice to meet you",
+            response_text.casefold(),
+            "Response was " + response_text,
+        )
+
+    @retry((AssertionError, RateLimitError), tries=3, delay=2)
+    def test_hello_world_with_person(self):
+        prompt = "Hello world, from Barry!"
+        response = copilot_handler_internal(build_no_octopus_request(prompt))
+        response_text = convert_from_sse_response(response.get_body().decode("utf8"))
+
+        self.assertIn(
+            "it's nice to meet you, barry",
+            response_text.casefold(),
+            "Response was " + response_text,
+        )
+```
+
+You can debug the code in PyCharm and inspect the parameters in your code, e.g. `person_name` to see the extracted value that OpenAI has passed to the `hello_world_implementation` function:
+
+![image](https://github.com/user-attachments/assets/8dd58c93-d1d5-4f43-a6ac-4702d6c95c8c)
