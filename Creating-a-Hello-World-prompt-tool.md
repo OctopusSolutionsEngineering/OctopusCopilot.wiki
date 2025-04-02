@@ -228,6 +228,9 @@ You should also be able to see your tests passing 🎉
 
 Testing functions in isolation is good, but exercising the function to ensure the LLM (OpenAI) actually chooses the tool you have created is probably the most important test you should write. To do this, we add tests in the `tests/application` folder.
 
+> [!TIP]
+> Application layer tests (or end-to-end tests) create a real Octopus instance using [Testcontainers](https://testcontainers.com/guides/getting-started-with-testcontainers-for-python/), populate the Octopus instance using the Octopus Terraform provider, and process prompts using the Azure OpenAI platform. This provides a high degree of confidence that your prompts work as expected.
+
 Tests are run in parallel to optimize efficiency as part of the automated build. You could add a test to an existing test file or create a new one, which is what we'll do for this tool.
 
 > [!TIP] 
