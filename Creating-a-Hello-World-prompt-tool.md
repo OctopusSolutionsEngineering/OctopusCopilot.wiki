@@ -19,6 +19,9 @@ The tools are further categorized by the *types* of the tools. For example, we h
 * **Generic**: These tools live in the `generic` folder and aren't specific to any particular context (with regards to how they are called)
 * **GitHub Actions**: These tools live in the `githubactions` folder. These are where most of the tools live today, as users originally interacted with the tools via the GitHub Copilot chat window in VS Code or Jetbrains Rider, etc.
 
+> [!IMPORTANT]  
+> The CLI interface is only for testing. We do not ship a CLI version of the tool, and there is no use case for customers to use the CLI interface.
+
 > [!NOTE]  
 > You might have noticed that there is a `wrapper` folder too. To separate the implementation of the prompt handler from its definition, we add slim function definitions in this folder. In nearly all cases, they pass through a callback to the actual implementation and add some basic comments to help OpenAI make the right selection when choosing a tool, e.g., by providing sample prompts it should use.
 
