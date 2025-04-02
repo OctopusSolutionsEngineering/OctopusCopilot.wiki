@@ -75,7 +75,7 @@ To add the tool to the web interface (the Chrome extension) and the GitHub Copil
 > [!NOTE]  
 > The code separates the wrapper functions from the implementation to support the requirements and limitations of multiple clients. For example, GitHub Copilot and OctoAI support markdown responses, while the CLI only supports plain text. This means we would have two implementations to support a prompt: one that generated markdown and one that generated plain text.
 
-> [!TIP]
+> [!IMPORTANT]
 > For now, we are using the GitHub Copilot implementations for OctoAI. These implementations may be separated in future.
 
 Open the `tools/githubactions` folder and create a file called `hello_world_implementation.py`.
