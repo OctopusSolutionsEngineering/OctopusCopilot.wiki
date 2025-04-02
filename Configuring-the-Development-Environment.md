@@ -131,7 +131,7 @@ Enable the Black tool in Pycharm and configure it to run on save and reformat:
 
 ## Run azure-storage azurite for tests
 
-If you are running end-to-end tests, in addition to Octoterra above, you also need to run the Azure storage container in docker:
+If you are running end-to-end tests, in addition to [[Octoterra|Configuring-the-Development-Environment#run-octoterra]] above, you also need to run the Azure storage container in docker:
 
 ```bash
 docker run -d -p 10000:10000 -p 10001:10001 -p 10002:10002 mcr.microsoft.com/azure-storage/azurite
