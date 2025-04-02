@@ -123,7 +123,9 @@ FunctionDefinition(
 ```
 > [!IMPORTANT] 
 >
-> Ensure the `fallback` and `invalid` parameters are **after** your inserted function.
+> * Ensure the `import` statement is included in the `copilot_request_context.py` file e.g. 
+>   * `from domain.tools.wrapper.hello_world import hello_world_wrapper`
+> * Ensure the `fallback` and `invalid` parameters are **after** your inserted function.
 
 ![image](https://github.com/user-attachments/assets/374dbbef-da5e-4359-8586-216de617ced8)
 
