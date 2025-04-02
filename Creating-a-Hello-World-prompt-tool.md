@@ -14,7 +14,7 @@ At a high level, the workflow to execute prompts is:
     1. The tool response is returned to the caller
 
 
-In this exercise, we'll create a tool that responds to prompts like:
+In this exercise, we'll create a tool that directly responds to prompts like:
 
 > Hello world, from Andrew
 
