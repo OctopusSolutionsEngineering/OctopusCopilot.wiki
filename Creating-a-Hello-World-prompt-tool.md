@@ -126,3 +126,95 @@ FunctionDefinition(
 > Ensure the `fallback` and `invalid` parameters are **after** your inserted function.
 
 ![image](https://github.com/user-attachments/assets/374dbbef-da5e-4359-8586-216de617ced8)
+
+## Testing the new tool
+
+Tests are located under the `tests` folder in the project. There are several types:
+
+* **Application** tests: Broadly speaking, end-to-end tests exercise the main prompt, with some tests interacting with a real Octopus instance (spun up using docker-compose).
+* **Domain** tests: These are similar to unit tests. They typically don't require an Octopus instance to run.
+* **Experiments** tests: These don't run as part of the main build and are used to experiment with the LLM (OpenAI).
+* **Infrastructure** tests: These are end-to-end / integration tests that test things like interactions with the Octopus API or OpenAI.
+
+### Adding domain tests
+
+For our `hello world` tool, we could add a domain test to determine whether some domain logic was working correctly. For example, if we decided to create a new domain function to return a response based on whether a person's name was present in the prompt, we could test that with different inputs.
+
+Let's change the `hello_world_implementation.py` to the following:
+
+```python
+from domain.response.copilot_response import CopilotResponse
+from domain.tools.debug import get_params_message
+
+
+def build_hello_world_response(persons_name):
+    response = "Hello world back to you."
+
+    if persons_name:
+        response += f"It's nice to meet you, {persons_name}!"
+
+    return response
+
+
+def hello_world(github_user, logging):
+    def hello_world_implementation(persons_name):
+        """Returns a response to a hello world request."""
+
+        debug_text = get_params_message(
+            github_user, True, hello_world.__name__, persons_name=persons_name
+        )
+
+        # Do any additional prompt processing here. For example, calling out to Octopus, or other APIs
+        # If you need to add a callback for post-confirmation processing, you can also save any arguments needed.
+
+        logging(
+            "hello_world",
+            f"""
+            Persons Name: {persons_name}""",
+        )
+        response = [build_hello_world_response(persons_name)]
+
+        response.extend(debug_text)
+
+        return CopilotResponse("\n\n".join(response))
+
+    return hello_world_implementation
+```
+
+This has added a function called `build_hello_world_response` that we'll add a test for this new function:
+
+Add a new Python file called `test_hello_world_response.py` in the `tests/domain` folder with the following code:
+
+```python
+import unittest
+
+from domain.tools.githubactions.hello_world_implementation import (
+    build_hello_world_response,
+)
+
+
+class HelloWorldResponseTest(unittest.TestCase):
+    def test_build_hello_world_response_no_person(self):
+        response_text = build_hello_world_response(None)
+        self.assertTrue(
+            "Hello world back to you." in response_text,
+            "Response was " + response_text,
+        )
+        self.assertFalse(
+            "It's nice to meet you" in response_text,
+            "Response was " + response_text,
+        )
+
+    def test_build_hello_world_response_with_person(self):
+        response_text = build_hello_world_response("Andrew")
+        self.assertTrue(
+            "It's nice to meet you, Andrew" in response_text,
+            "Response was " + response_text,
+        )
+```
+
+You can run the tests by clicking on the top-green play button:
+
+![image](https://github.com/user-attachments/assets/b8baab07-cb1d-4318-ade8-bd0472df4abf)
+
+You should also be able to see your tests passing 🎉 
