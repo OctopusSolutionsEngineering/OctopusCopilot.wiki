@@ -128,6 +128,7 @@ export OPENAI_ENDPOINT=https://xxx.openai.azure.com/
 export OPENAI_API_KEY=xxx
 export OPENAI_API_DEPLOYMENT=gpt4o
 export APPLICATION_OCTOTERRA_URL=http://localhost:8081
+export APPLICATION_OCTOLINT_URL=http://localhost:8082
 ```
 
 ### Windows
