@@ -89,7 +89,7 @@ Octolint may also be required, depending on the prompts you create or test. Octo
 * Download the latest release from [GitHub](https://github.com/OctopusSolutionsEngineering/OctopusRecommendationEngine/releases) for your operating system, choosing the artifact that includes `_azure` in the name. For example, if your operating system is Windows, download the `octolint_windows_amd64_azure.exe` version.
 * Extract the zip file
 
-## Running Octolint
+## Run Octolint
 
 Octoterra must be run listening on port 8082, which is determined by the environment variable `FUNCTIONS_CUSTOMHANDLER_PORT`.
 
