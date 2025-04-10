@@ -261,7 +261,7 @@ Testing functions in isolation is good, but exercising the function to ensure th
 Tests are run in parallel to optimize efficiency as part of the automated build. You could add a test to an existing test file or create a new one, which is what we'll do for this tool.
 
 > [!TIP] 
-> Before running/debugging any end-to-end tests, ensure you are running [[octoterra|Configuring-the-Development-Environment#run-octoterra]] and the [[azure-storage azurite|Configuring-the-Development-Environment#run-azure-storage-azurite-for-tests]] container.  
+> Before running/debugging any end-to-end tests, ensure you are running [[octoterra|Configuring-the-Development-Environment#run-octoterra]], [[octolint|Configuring-the-Development-Environment#run-octolint]], and the [[azure-storage azurite|Configuring-the-Development-Environment#run-azure-storage-azurite-for-tests]] container.  
 
 In the `tests/application` folder, add a file called `test_copilot_hello_world.py` and add the following code:
 
