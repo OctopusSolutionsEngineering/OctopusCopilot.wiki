@@ -59,7 +59,7 @@ pip3 install -r requirements.txt
 
 Octoterra is a service used to convert Octopus resources to HCL. The HCL is then passed to an LLM as context to describe the configuration of the Octopus instance.
 
-* Download the latest release from [GitHub](https://github.com/OctopusSolutionsEngineering/OctopusTerraformExport/releases) for your operating system.
+* Download the latest release from [GitHub](https://github.com/OctopusSolutionsEngineering/OctopusTerraformExport/releases) for your operating system, choosing the artifact that includes `_azure` in the name. For example, if your operating system is Windows, download the `octoterra_windows_amd64_azure.exe` version.
 * Extract the zip file
 
 ## Run Octoterra
@@ -80,6 +80,33 @@ FUNCTIONS_CUSTOMHANDLER_PORT=8081 ./octoterra_macos_arm64_azure
 ```
 $env:FUNCTIONS_CUSTOMHANDLER_PORT=8081
 ./octoterra_windows_amd64_azure.exe
+```
+
+## Download Octolint
+
+Octolint may also be required, depending on the prompts you create or test. Octolint is a service used to run checks against an Octopus instance. The service runs in a separate Azure function that Octopus Copilot calls when needed.
+
+* Download the latest release from [GitHub](https://github.com/OctopusSolutionsEngineering/OctopusRecommendationEngine/releases) for your operating system, choosing the artifact that includes `_azure` in the name. For example, if your operating system is Windows, download the `octolint_windows_amd64_azure.exe` version.
+* Extract the zip file
+
+## Running Octolint
+
+Octoterra must be run listening on port 8082, which is determined by the environment variable `FUNCTIONS_CUSTOMHANDLER_PORT`.
+
+### Linux
+```
+FUNCTIONS_CUSTOMHANDLER_PORT=8082 ./octolint_linux_amd64_azure
+```
+### macOS
+```
+FUNCTIONS_CUSTOMHANDLER_PORT=8082 ./octolint_macos_arm64_azure
+```
+
+### Windows
+
+```
+$env:FUNCTIONS_CUSTOMHANDLER_PORT=8082
+./octolint_windows_amd64_azure.exe
 ```
 
 ## Configure environment variables
