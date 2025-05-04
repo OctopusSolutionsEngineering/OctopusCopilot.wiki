@@ -53,6 +53,11 @@ An example project must:
   * LLMs often have trouble recreating complex scripts
 * Don't use step templates
   * This is a limitation of the Octopus Terraform provider
+* Prefer Powershell scripts
+  * Python is not an option because AWS and Azure script steps only support Bash and Powershell
+  * Powershell works on all hosted workers
+  * Powershell can work on Linux
+  * Bash will never be well supported on Windows
 * Don't fail a deployment because of predictable errors
   * We treat the deployment process as a wizard that points customers to the next step
 
