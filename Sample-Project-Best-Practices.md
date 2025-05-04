@@ -3,6 +3,14 @@ The ability to generate sample projects from prompts requires example projects t
 * Ensure consistency
 * Avoid the limitations of LLMs
 
+## What Success Looks Like
+
+1. Customer submits a sample prompt to create a project
+2. Customer approves the creation of the project
+3. Customer deploys the project
+4. A useful, if not wholly complete, deployment is performed
+5. Customer understands the value of Octopus
+
 ## High-Level Goals
 
 An example project must:
