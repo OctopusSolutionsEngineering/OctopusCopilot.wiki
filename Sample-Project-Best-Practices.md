@@ -61,6 +61,8 @@ An example project must:
   * Bash will never be well supported on Windows
 * Don't fail a deployment because of predictable errors
   * We treat the deployment process as a wizard that points customers to the next step
+* All steps must have descriptions
+  * The LLM learns from these descriptions and uses the information when customising the project
 
 ### Lifecycles
 
