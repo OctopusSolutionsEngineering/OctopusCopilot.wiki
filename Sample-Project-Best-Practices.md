@@ -42,6 +42,8 @@ An example project must:
 * Deployments must be allowed with no targets
 * A step must be included called `Detect Missing Targets` that detects the absence of targets and prints the next steps
 * Deployment processes must deploy [Octopub](github.com/OctopusSolutionsEngineering/Octopub) if possible
+  * Octopub has been designed to support multiple platforms including Lambdas, Azure Functions, Google Functions, Docker etc
+  * Octopub embeds SBOMs for security scanning
 * The last step in the deployment process must be called `Scan for Vulnerabilities` with a script that scans the SBOM associated with the deployed application
 * There must be one example of each step in a deployment process
   * The purpose of the example projects is to create a base that customers can easily modify and extend via prompts
