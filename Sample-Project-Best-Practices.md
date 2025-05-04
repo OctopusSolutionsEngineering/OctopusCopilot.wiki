@@ -36,6 +36,11 @@ An example project must:
   * This is the value that all sensitive values are defaulted to during export
   * Any scripts checking for default values must assume sensitive values are set to `CHANGE ME`
 
+### Variables
+
+* All variables must have descriptions
+  * The LLM learns from these descriptions and uses them when customising the project
+
 ### Deployment Processes
 
 * The first step in a deployment or runbook process must be a step called `Validate Setup` that detects default or invalid credentials and prints [highlight](https://octopus.com/docs/deployments/custom-scripts/logging-messages-in-scripts#highlight-log-level) messages indicating next steps
