@@ -22,6 +22,7 @@ An example project must:
 * Docker images must come from a feed called `GHCR Anonymous` with the URL https://ghcrfacade-a6awccayfpcpg4cg.eastus-01.azurewebsites.net
   * This feed is a thin facade over the GHCR Docker API for images in the [OctopusSolutionsEngineering](https://github.com/OctopusSolutionsEngineering) organisation
   * This allows for unauthenticated tag queries
+  * The facade application is found [here](https://github.com/OctopusSolutionsEngineering/GHCRFacade)
 * Packages must come from a Maven feed called `Octopus Maven Feed` with the URL http://octopus-sales-public-maven-repo.s3-website-ap-southeast-2.amazonaws.com/snapshot
   * This feed uses a public S3 bucket to expose an anonymous Maven repo
 
