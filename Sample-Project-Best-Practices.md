@@ -47,6 +47,8 @@ An example project must:
   * The purpose of the example projects is to create a base that customers can easily modify and extend via prompts
   * Having a deployment process with multiple similar steps makes it hard for the LLM to know which step would be used as the example and which step to replace if requested as part of a prompt
   * For example, a microservice deployment must include the steps to deploy one microservice
+* Complex scripts must be sourced from a public Git repo or a package
+  * LLMs often have trouble recreating complex scripts
 
 ### Lifecycles
 
