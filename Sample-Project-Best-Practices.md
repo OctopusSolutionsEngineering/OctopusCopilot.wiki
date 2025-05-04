@@ -72,6 +72,16 @@ An example project must:
 * The `Development` and `Security` environments automatically deploy new releases
 * Steps related to application deployment are excluded from the `Security` environment
 
+### Workers
+
+* Default to the Hosted Ubuntu worker
+  * It's faster than the Hosted Windows workers
+
+### Container Images
+
+* Prefer the use of the [Octopus Labs container images](https://octopushq.atlassian.net/wiki/spaces/SE/pages/2713224189/Octopus+Labs+container+images)
+  * We can iterate quickly on these images as needed
+
 ### Triggers
 
 * The project must trigger a redeployment of the `Security` environment daily
