@@ -42,4 +42,29 @@ An example project must:
 * Deployments must be allowed with no targets
 * A step must be included called `Detect Missing Targets` that detects the absence of targets and prints the next steps
 * Deployment processes must deploy [Octopub](github.com/OctopusSolutionsEngineering/Octopub) if possible
+* The last step in the deployment process must be called `Scan for Vulnerabilities` with a script that scans the SBOM associated with the deployed application
+* There must be one example of each step in a deployment process
+  * The purpose of the example projects is to create a base that customers can easily modify and extend via prompts
+  * Having a deployment process with multiple similar steps makes it hard for the LLM to know which step would be used as the example and which step to replace if requested as part of a prompt
+  * For example, a microservice deployment must include the steps to deploy one microservice
 
+### Lifecycles
+
+* The deployment must use a lifecycle called `DevSecOps`
+* The `DevSecOps` lifecycle has the environments:
+  * `Development`
+  * `Test`
+  * `Production`
+  * `Security`
+* The `Development` and `Security` environments automatically deploy new releases
+* Steps related to application deployment are excluded from the `Security` environment
+
+### Triggers
+
+* The project must trigger a redeployment of the `Security` environment daily
+  * This effectively scans all production deployments every day for new vulnerabilities
+
+### Infrastructure creation and destruction
+
+* Runbooks to create and destroy the infrastructure can be included in a project
+* If not, the deployment process must link to documentation that describes how to create the required infrastructure if there are no targets or invalid credentials
