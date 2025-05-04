@@ -95,3 +95,11 @@ An example project must:
 ### Config-as-Code
 
 * Example projects can be saved as Config-as-code, but will always be recreated as database projects
+
+### Project Groups
+
+* Create example projects in a project group that describes the platform or cloud that is being deployed to. Examples are:
+  * `Kubernetes`
+  * `Azure`
+  * `AWS`
+  * `GCP`
