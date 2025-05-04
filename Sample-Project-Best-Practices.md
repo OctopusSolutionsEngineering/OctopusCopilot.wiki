@@ -91,3 +91,7 @@ An example project must:
 
 * Runbooks to create and destroy the infrastructure can be included in a project
 * If not, the deployment process must link to documentation that describes how to create the required infrastructure if there are no targets or invalid credentials
+
+### Config-as-Code
+
+* Example projects can be saved as Config-as-code, but will always be recreated as database projects
