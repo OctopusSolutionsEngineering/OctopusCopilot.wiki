@@ -53,6 +53,8 @@ An example project must:
   * LLMs often have trouble recreating complex scripts
 * Don't use step templates
   * This is a limitation of the Octopus Terraform provider
+* Don't fail a deployment because of predictable errors
+  * We treat the deployment process as a wizard that points customers to the next step
 
 ### Lifecycles
 
