@@ -98,8 +98,12 @@ An example project must:
 
 ### Project Groups
 
-* Create example projects in a project group that describes the platform or cloud that is being deployed to. Examples are:
+* Create example projects in a project group that describes the platform or cloud to which it is being deployed. Examples are:
   * `Kubernetes`
   * `Azure`
   * `AWS`
   * `GCP`
+
+### Certificates
+
+* Avoid certificates as they are hard to recreate
