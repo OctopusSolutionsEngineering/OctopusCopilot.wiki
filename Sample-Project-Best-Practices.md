@@ -51,6 +51,7 @@ An example project must:
   * For example, a microservice deployment must include the steps to deploy one microservice
 * Complex scripts must be sourced from a public Git repo or a package
   * LLMs often have trouble recreating complex scripts
+  * Octopub includes sample scripts at https://github.com/OctopusSolutionsEngineering/Octopub/tree/main/octopus
 * Don't use step templates
   * This is a limitation of the Octopus Terraform provider
 * Prefer Powershell scripts
