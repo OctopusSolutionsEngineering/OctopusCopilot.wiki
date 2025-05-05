@@ -51,6 +51,8 @@ An example project must:
   * The LLM learns from these descriptions and uses them when customising the project
 * Variables should always use the `#{VariableName}` syntax
   * This is because the LLM gets confused with Powershell variables starting with a $ and Terraform interpolation
+* Project variables should be prefixed with `Project.`
+  * This prevents name collisions with step templates
 
 ### Deployment Processes
 
