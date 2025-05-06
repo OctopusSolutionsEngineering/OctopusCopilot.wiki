@@ -133,3 +133,7 @@ An example project must:
 ### Certificates
 
 * Avoid certificates as they are hard to recreate
+
+### Scripts
+
+Sometimes the LLMs get confused about random things in the scripts. We may have to edit scripts to avoid LLM issues in preference over "clean" scripts.
