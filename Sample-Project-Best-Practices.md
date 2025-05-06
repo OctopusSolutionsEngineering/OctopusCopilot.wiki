@@ -82,6 +82,11 @@ An example project must:
 * All steps must have descriptions
   * The LLM learns from these descriptions and uses the information when customising the project
 
+
+### Projects
+
+* Set the release versions to `#{Octopus.Date.Year}.#{Octopus.Date.Month}.#{Octopus.Date.Day}.i`
+
 ### Lifecycles
 
 * The deployment must use a lifecycle called `DevSecOps`
