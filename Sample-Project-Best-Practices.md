@@ -58,7 +58,7 @@ An example project must:
 
 * The first step in a deployment or runbook process must be a step called `Validate Setup` that detects default or invalid credentials and prints [highlight](https://octopus.com/docs/deployments/custom-scripts/logging-messages-in-scripts#highlight-log-level) messages indicating next steps
 * Deployments must be allowed with no targets
-* A step must be included called `Print Message When no Targets` that detects the absence of targets and prints the next steps
+* If the deployment process relies on targets being present, a step must be included called `Print Message When no Targets` that detects the absence of targets and prints the next steps
 * Deployment processes must deploy [Octopub](github.com/OctopusSolutionsEngineering/Octopub) if possible
   * Octopub has been designed to support multiple platforms including Lambdas, Azure Functions, Google Functions, Docker etc
   * Octopub embeds SBOMs for security scanning
