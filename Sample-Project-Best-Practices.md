@@ -67,7 +67,7 @@ An example project must:
   * The purpose of the example projects is to create a base that customers can easily modify and extend via prompts
   * Having a deployment process deploying multiple applications makes it hard for the LLM to know which combination of steps must be used as an example when deploying a single application.
   * For example, a microservice deployment must include the steps to deploy one microservice
-  * This does not mean a deployment needs to be done in a single step. If multiple steps are required to deploy a single application, that is fine. This is about a project having duplicate steps doing the same thing for multiple applications.
+  * This does not mean a deployment needs to be done in a single step. If multiple steps are required to deploy a single application, that is fine. This is about avoiding template projects with duplicate steps that do the same thing for multiple applications.
 * Complex scripts must be sourced from a public Git repo or a package
   * LLMs often have trouble recreating complex scripts
   * Octopub includes sample scripts at https://github.com/OctopusSolutionsEngineering/Octopub/tree/main/octopus
