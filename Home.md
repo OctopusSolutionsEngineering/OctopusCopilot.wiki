@@ -14,3 +14,7 @@ Here you will find documentation on the Octopus Copilot project.
 ## Example prompts
 
 * [[Example Terraform Prompts|Example-Terraform-Prompts]]
+
+## Sample Projects
+
+* [[Sample Project Best Practises|Sample-Project-Best-Practices]]
