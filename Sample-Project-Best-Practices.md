@@ -27,7 +27,7 @@ An example project must:
 
 ### Feeds
 
-* Projects must only use one or both of the following feeds:
+* Projects must only reference packages from one or both of the following feeds:
   * Docker images must come from a feed called `GHCR Anonymous` with the URL https://ghcrfacade-a6awccayfpcpg4cg.eastus-01.azurewebsites.net
     * This feed is a thin facade over the GHCR Docker API for images in the [OctopusSolutionsEngineering](https://github.com/OctopusSolutionsEngineering) organisation
     * This allows for unauthenticated tag queries
@@ -109,8 +109,8 @@ An example project must:
 
 ### Container Images
 
-* Prefer the use of the [Octopus Labs container images](https://octopushq.atlassian.net/wiki/spaces/SE/pages/2713224189/Octopus+Labs+container+images) hosted in the GitHub Container Registry:
-  * For example, `ghcr.io/octopusdeploylabs/k8s-workertools`, `ghcr.io/octopusdeploylabs/aws-workertools`, `ghcr.io/octopusdeploylabs/azure-workertools`
+* Prefer the use of the [Octopus Labs container images](https://octopushq.atlassian.net/wiki/spaces/SE/pages/2713224189/Octopus+Labs+container+images) which have the name `<platform>-workertools`:
+  * For example, images called `aws-workertools`, `k8s-workertools`, `azure-workertools`
   * We can iterate quickly on these images as needed
 
 ### Triggers
