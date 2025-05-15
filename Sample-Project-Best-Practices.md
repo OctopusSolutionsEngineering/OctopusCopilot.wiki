@@ -61,7 +61,7 @@ An example project must:
 * If the deployment process relies on targets being present, a step must be included called `Print Message When no Targets` that detects the absence of targets and prints the next steps
   * Not all platforms have targets i.e. AWS Lambdas, Google Cloud Functions, Azure Container Instances etc
   * If we don't expect any targets to be present, there is no need to warn about the lack of targets
-* Deployment processes must deploy [Octopub](github.com/OctopusSolutionsEngineering/Octopub) if possible
+* Deployment processes must deploy [Octopub](github.com/OctopusSolutionsEngineering/Octopub) packages if possible:
   * Octopub has been designed to support multiple platforms including Lambdas, Azure Functions, Google Functions, Docker etc
   * Octopub embeds SBOMs for security scanning
 * The last step in the deployment process must be called `Scan for Vulnerabilities` with a script that scans the SBOM associated with the deployed application
