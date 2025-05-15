@@ -109,7 +109,8 @@ An example project must:
 
 ### Container Images
 
-* Prefer the use of the [Octopus Labs container images](https://octopushq.atlassian.net/wiki/spaces/SE/pages/2713224189/Octopus+Labs+container+images)
+* Prefer the use of the [Octopus Labs container images](https://octopushq.atlassian.net/wiki/spaces/SE/pages/2713224189/Octopus+Labs+container+images) hosted in the GitHub Container Registry:
+  * For example, `ghcr.io/octopusdeploylabs/k8s-workertools`, `ghcr.io/octopusdeploylabs/aws-workertools`, `ghcr.io/octopusdeploylabs/azure-workertools`
   * We can iterate quickly on these images as needed
 
 ### Triggers
