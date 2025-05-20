@@ -40,3 +40,11 @@ For example, a step may be added to a non-functional example project to demonstr
 This approach is limited for the opinionated examples, as we do not want end users to see low-level instructions embedded in description fields.
 
 ![image](https://github.com/user-attachments/assets/8a6e47a6-26f7-4c5a-ad98-ffdd9afe599c)
+
+## Custom System Prompts
+
+System prompts are specifically formatted instructions passed to the LLM along side the sample Terraform configurations.
+
+We use the strategies documented [here](https://arxiv.org/html/2312.16171v1) as a base.
+
+System prompts are used to provide high level descriptions of Terraform configurations, and to penalize undesirable behaviors.
