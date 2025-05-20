@@ -38,7 +38,7 @@ This is most useful when combined with the non-functional example resources.
 For example, a step may be added to a non-functional example project to demonstrate an example in the property bag. The step's description can describe the resulting key/value pair in the property bag. The free text description is included in the generated Terraform configuration, providing additional context for the LLM.
 
 > [!IMPORTANT]  
-> This approach is limited for the opinionated examples, as we do not want end users to see low-level instructions embedded in description fields.
+> This approach is not suitable for the opinionated examples, as we do not want end users to see low-level instructions embedded in description fields.
 
 ![image](https://github.com/user-attachments/assets/8a6e47a6-26f7-4c5a-ad98-ffdd9afe599c)
 
