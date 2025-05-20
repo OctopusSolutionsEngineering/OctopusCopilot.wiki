@@ -85,3 +85,52 @@ We support common variations on the baseline prompt such as:
 
 > [!TIP]
 > The non-functional examples allow the LLM to implement variations on the opinionated example.
+
+## Generating Prompts with LLMs
+
+We can use LLMs to generate prompts that we then use to test our own implementation.
+
+The purpose of these prompts is to validate that our tooling generating semantically valid Terraform configuration (i.e. Terraform configuration that can be successfully applied). It is OK if the generated prompts are "word salad" because we want to stress the LLM and see how it responds to random instructions.
+
+> [!IMPORTANT]  
+> It is not expected that the sample prompts can generate logically valid Terraform configuration. The prompts will often ask for things that would be impossible for an Octopus expert to solve.
+
+This is a prompt that can generate sample prompts:
+
+```
+Given these prompts:
+
+'Create a Kubernetes project called "My K8s Project 2". Add a step to deploy a K8s deployment. Add a step to deploy a Kubernetes ClusterIP service. Use the "Security" lifecycle. Add a step to deploy a Kubernetes ingress resource. Enable variable debugging.'
+
+'Create an Azure Web App project call "My Azure Project 1"`
+
+Write 5 more prompts including a mix of:
+
+feeds
+accounts
+steps
+platforms like helm, kustoimize, aws lambdas, azure web apps, azure functions, cloud formation, arm templates, bicep templates
+lifecycles
+project groups
+project names
+step run conditions
+rollout strategies like blue/green and canary
+variables
+environments
+target tags
+packages
+cloud providers
+retention policies
+inline scripts
+script from packages
+tenanted, untenanted, or tenanted and untenanted deployments
+tenants
+variable scopes
+tenant tags
+
+Do not reuse project names from previous responses.
+
+Include a random number suffix on the project name from 1 to 10000.
+
+Print each example in an individual markdown code block.
+```
