@@ -23,3 +23,18 @@ There are two types of sample Octopus resources:
 Both types of sample Octopus resources are passed as context in the prompt to generate the desired output. The opinioned examples take precedence and are selected based on the prompt. The non-functional examples are passed to the LLM with every prompt to effectively document the Octopus Terraform provider.
 
 We do not modify the exported Terraform. Octoterra can be updated to customise the generated Terraform. This is because we must be able to quickly re-export the sample Octopus space at any time, and custom modifications to the exported Terraform do not support this.
+
+## Instructions in Free Text
+
+There are many free text fields available in Octopus resources, notably:
+
+* Description or notes fields
+* Script text
+
+We can use these fields to embed additional instructions for the LLM. We are, in effect, "talking to" the LLM via the free text fields.
+
+This is most useful when combined with the non-functional example resources.
+
+For example, a step may be added to a non-functional example project to demonstrate an example in the property bag. The step's description can describe the resulting key/value pair in the property bag. The free text description is included in the generated Terraform configuration, providing additional context for the LLM.
+
+This approach is limited for the opinioned examples, as we do not want end users to see low-level instructions embedded in description fields.
