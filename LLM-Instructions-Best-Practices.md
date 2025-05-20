@@ -9,6 +9,8 @@ To understand how we improved the output of LLMs, we must understand what we con
 * Examples - specifically, example Terraform configurations using the Octopus Terraform provider
 * Free text embedded in examples, such as description or script fields
 * Custom system prompts
+* LLM fine tuning - we don't do this yet, but may consider it once the Terraform provider reaches version 1.0
+* LLM selection - we stick with one LLM for now (GPT 4.1), but do have the option of selecting others
 
 ## Modifying Examples
 
