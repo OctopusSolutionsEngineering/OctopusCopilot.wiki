@@ -73,15 +73,15 @@ This must recreate the example project verbatim.
 We support common variations on the baseline prompt such as:
 
 * Tenants
-* Accounts (OIDC or password based)
+* Accounts (OIDC or password-based)
 * Altering environment names
-* Adding steps like smoke testing or slack notifications
+* Adding steps like smoke testing or Slack notifications
 * Change project group
 * Use a different feed
-* Add a runbook called "whatever" with step that "does something"
+* Add a runbook called "whatever" with a step that "does something"
 * Add variables
-* modify the security scheduled triggers
-* Add channels (like hotfix)
+* Modifying scheduled project triggers
+* Add channels (e.g., A hotfix channel)
 
 > [!TIP]
 > The non-functional examples allow the LLM to implement variations on the opinionated example.
@@ -109,7 +109,7 @@ Write 5 more prompts including a mix of:
 feeds
 accounts
 steps
-platforms like helm, kustoimize, aws lambdas, azure web apps, azure functions, cloud formation, arm templates, bicep templates
+platforms like helm, kustomize, aws lambdas, azure web apps, azure functions, cloud formation, arm templates, bicep templates
 lifecycles
 project groups
 project names
